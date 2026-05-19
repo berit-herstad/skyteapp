@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8">
+  <title>Innskyting</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#0f1115">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Innskyting</h1>
+  </header>
+
+  <section class="card">
+    <div class="source-buttons">
+      <button id="btn-camera" class="secondary">📷 Kamera</button>
+      <button id="btn-upload" class="primary">📁 Last opp</button>
+      <button id="btn-example" class="secondary">Eksempel</button>
+      <input type="file" id="file-input" accept="image/*" hidden>
+      <input type="file" id="camera-input" accept="image/*" capture="environment" hidden>
+    </div>
+    <div class="canvas-wrap">
+      <canvas id="canvas" width="400" height="280"></canvas>
+    </div>
+    <p id="hint" class="hint">Tap på skiven for å legge til eller fjerne treffmerker manuelt.</p>
+  </section>
+
+  <section class="card result" id="result-section" hidden>
+    <h2>Anbefaling</h2>
+    <div class="rec-row" id="rec-row"></div>
+    <div class="stats" id="stats"></div>
+    <div class="actions">
+      <button id="btn-reanalyze" class="secondary">🔄 Detekter på nytt</button>
+      <button id="btn-clear-shots" class="secondary">✖ Nullstill treff</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <details open>
+      <summary>Innstillinger</summary>
+      <label>Diameter på sort senter i mm
+        <input id="center-mm" type="number" value="45" step="1" min="1">
+        <small>45 mm = liggende biathlon · 115 mm = stående biathlon</small>
+      </label>
+      <label>Klikkverdi (mm per klikk ved 50 m)
+        <input id="click-mm" type="number" value="3.6" step="0.1" min="0.1">
+        <small>Anschütz Fortner: ca. 3,6 mm/klikk</small>
+      </label>
+      <label>Avstand til skiven (m)
+        <input id="distance-m" type="number" value="50" step="1" min="1">
+      </label>
+    </details>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
